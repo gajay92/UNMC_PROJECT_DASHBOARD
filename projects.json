@@ -1,0 +1,44 @@
+[
+  {
+    "id": "proj-fmla-001",
+    "name": "FMLA Hub",
+    "owner": "Matt Singh",
+    "sponsor": "Linda Cunningham",
+    "department": "Human Resources",
+    "phase": "Improve",
+    "status": "In Progress",
+    "start_date": "2025-10-01",
+    "target_date": "2026-04-30",
+    "description": "Modernize UNMC Employee Relations FMLA process through automation and centralized case management using Power Automate and SharePoint. Goals: 50% reduction in manual handoffs, 50% reduction in lead time, 5-day compliance.",
+    "team_members": ["Debra Motl", "Paige Macdonald", "Cierra Johnson", "Kelly Srack", "Ajay Ghanta"],
+    "created_at": "2026-04-27"
+  },
+  {
+    "id": "proj-asset-001",
+    "name": "Asset Management Inventory",
+    "owner": "Matt Singh",
+    "sponsor": "Susan Kraft Mann",
+    "department": "Research",
+    "phase": "Analyze",
+    "status": "Off Track",
+    "start_date": "2026-04-01",
+    "target_date": "2026-06-15",
+    "description": "Develop a sustainable asset management approach following insurance review gaps exposed after lab fire. Evaluate cost-effective alternatives to third-party Sodexo proposal (est. $560K). Target: deliver alternative proposal to Dr. Davies.",
+    "team_members": ["Julie Sommer", "Sarah Gloden Carlson", "Patrick Wortman", "Julie Bouchard", "Crystal Miller"],
+    "created_at": "2026-04-27"
+  },
+  {
+    "id": "proj-dentistry-001",
+    "name": "College of Dentistry Project",
+    "owner": "Ajay Ghanta",
+    "sponsor": "Dr. Kugel",
+    "department": "College of Dentistry",
+    "phase": "Backlog",
+    "status": "Not Started",
+    "start_date": "2026-04-27",
+    "target_date": "2026-12-31",
+    "description": "Collaboration initiative with the College of Dentistry. Placed on backlog due to project leadership restructure. Pending in-person kickoff meeting with Dr. Kugel to align on project outline.",
+    "team_members": ["Jodi Isom"],
+    "created_at": "2026-04-27"
+  }
+]

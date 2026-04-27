@@ -1,0 +1,95 @@
+name: CI — UNMC Project Hub
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Job 1: Lint & Validate ─────────────────────────────────────────────────
+  lint-and-validate:
+    name: Lint & Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8
+
+      - name: Lint with flake8
+        run: |
+          flake8 app.py \
+            --max-line-length=120 \
+            --ignore=E501,W503,E203
+
+      - name: Validate Python imports
+        run: |
+          python -c "
+          import streamlit
+          import json, os, uuid
+          from datetime import datetime, date
+          print('All imports resolved OK')
+          print(f'  streamlit version: {streamlit.__version__}')
+          "
+
+      - name: Validate seed data
+        run: |
+          python -c "
+          import json, sys
+
+          PHASES = ['Backlog','Define','Measure','Analyze','Improve','Control','Completed']
+          STATUS = ['Not Started','In Progress','On Track','Off Track','Completed']
+          REQUIRED_FIELDS = ['id','name','owner','phase','status','department']
+
+          with open('data/projects.json') as f:
+              projects = json.load(f)
+
+          assert isinstance(projects, list), 'projects.json must be a JSON array'
+
+          ids = set()
+          for i, p in enumerate(projects):
+              for field in REQUIRED_FIELDS:
+                  assert field in p, f'Project {i}: missing field [{field}]'
+              assert p['phase'] in PHASES, f'Project [{p[\"name\"]}]: invalid phase [{p[\"phase\"]}]'
+              assert p['status'] in STATUS, f'Project [{p[\"name\"]}]: invalid status [{p[\"status\"]}]'
+              assert p['id'] not in ids, f'Duplicate id: {p[\"id\"]}'
+              ids.add(p['id'])
+
+          print(f'Seed data OK — {len(projects)} project(s) validated')
+          for p in projects:
+              print(f'  [{p[\"phase\"]:12s}] {p[\"name\"]} ({p[\"status\"]})')
+          "
+
+  # ── Job 2: Notify Deploy (main branch only) ────────────────────────────────
+  notify-deploy:
+    name: Notify Deploy
+    runs-on: ubuntu-latest
+    needs: lint-and-validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Log deployment trigger
+        run: |
+          echo "=============================================="
+          echo " CI PASSED — Streamlit Cloud will auto-deploy"
+          echo " Branch : ${{ github.ref_name }}"
+          echo " Commit : ${{ github.sha }}"
+          echo " Actor  : ${{ github.actor }}"
+          echo "=============================================="
+          echo ""
+          echo "Streamlit Community Cloud monitors the main branch"
+          echo "and redeploys automatically within ~60 seconds of push."
+          echo ""
+          echo "Dashboard URL (after connecting repo to Streamlit Cloud):"
+          echo "  https://<your-app-name>.streamlit.app"
